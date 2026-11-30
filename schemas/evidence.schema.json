@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://martech-stack-profiler.invalid/schemas/0.1.0/evidence.schema.json",
+  "title": "Normalized scan evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "client_id",
+    "run_id",
+    "scanner_version",
+    "adapter_version",
+    "started_at",
+    "completed_at",
+    "coverage",
+    "observations"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "client.schema.json#/$defs/schemaVersion"
+    },
+    "client_id": {
+      "$ref": "client.schema.json#/$defs/slug"
+    },
+    "run_id": {
+      "$ref": "client.schema.json#/$defs/slug"
+    },
+    "scanner_version": {
+      "$ref": "client.schema.json#/$defs/text"
+    },
+    "adapter_version": {
+      "$ref": "client.schema.json#/$defs/text"
+    },
+    "started_at": {
+      "$ref": "#/$defs/optionalTimestamp"
+    },
+    "completed_at": {
+      "$ref": "client.schema.json#/$defs/timestamp"
+    },
+    "coverage": {
+      "$ref": "#/$defs/coverage"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "optionalTimestamp": {
+      "description": "Null when the source does not record this time.",
+      "anyOf": [
+        { "$ref": "client.schema.json#/$defs/timestamp" },
+        { "type": "null" }
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unknown"
+      ]
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain_id",
+          "status",
+          "scanned_urls"
+        ],
+        "properties": {
+          "domain_id": {
+            "$ref": "client.schema.json#/$defs/domainId"
+          },
+          "status": {
+            "enum": [
+              "scanned",
+              "partial",
+              "failed",
+              "not_scanned"
+            ]
+          },
+          "scanned_urls": {
+            "type": "array",
+            "items": {
+              "$ref": "client.schema.json#/$defs/httpUrl"
+            },
+            "uniqueItems": true
+          },
+          "notes": {
+            "$ref": "client.schema.json#/$defs/text"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "scanned"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "scanned_urls": {
+                  "minItems": 1
+                }
+              }
+            },
+            "else": {
+              "required": [
+                "notes"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not_scanned"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "scanned_urls": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "evidenceSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "domain_id",
+        "url",
+        "signal",
+        "redacted"
+      ],
+      "properties": {
+        "evidence_id": {
+          "$ref": "client.schema.json#/$defs/evidenceId"
+        },
+        "domain_id": {
+          "$ref": "client.schema.json#/$defs/domainId"
+        },
+        "url": {
+          "$ref": "client.schema.json#/$defs/httpUrl"
+        },
+        "signal": {
+          "$ref": "client.schema.json#/$defs/text"
+        },
+        "redacted": {
+          "type": "boolean"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_id",
+        "subject_id",
+        "kind",
+        "value",
+        "confidence",
+        "method",
+        "observed_at",
+        "evidence"
+      ],
+      "properties": {
+        "finding_id": {
+          "$ref": "client.schema.json#/$defs/findingId"
+        },
+        "subject_id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?:domain|tech)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+        },
+        "kind": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*(?![\\s\\S])"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "method": {
+          "$ref": "client.schema.json#/$defs/text"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/optionalTimestamp"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceSource"
+          },
+          "uniqueItems": true
+        }
+      },
+      "if": {
+        "properties": {
+          "confidence": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "confidence"
+        ]
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_id",
+        "subject_id",
+        "kind",
+        "value",
+        "confidence",
+        "method",
+        "observed_at",
+        "evidence"
+      ],
+      "properties": {
+        "finding_id": {
+          "$ref": "client.schema.json#/$defs/findingId"
+        },
+        "subject_id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?:domain|tech)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+        },
+        "kind": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*(?![\\s\\S])"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "method": {
+          "$ref": "client.schema.json#/$defs/text"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/optionalTimestamp"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "client.schema.json#/$defs/evidenceId"
+          },
+          "uniqueItems": true
+        }
+      },
+      "if": {
+        "properties": {
+          "confidence": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "confidence"
+        ]
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  }
+}

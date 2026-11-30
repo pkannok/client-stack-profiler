@@ -1,0 +1,52 @@
+{
+  "schema_version": "0.1.0",
+  "client_id": "harbor-inns",
+  "run_id": "run-2026-11-30",
+  "scanner_version": "synthetic-1.0.0",
+  "adapter_version": "0.1.0",
+  "started_at": "2026-11-30T16:00:00Z",
+  "completed_at": "2026-11-30T16:05:00Z",
+  "coverage": [
+    {
+      "domain_id": "domain-main",
+      "status": "scanned",
+      "scanned_urls": [
+        "https://www.harbor-inns.example/"
+      ]
+    },
+    {
+      "domain_id": "domain-offers",
+      "status": "scanned",
+      "scanned_urls": [
+        "https://offers.harbor-inns.example/"
+      ]
+    },
+    {
+      "domain_id": "domain-booking",
+      "status": "scanned",
+      "scanned_urls": [
+        "https://reserve.tidebook.example/"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "finding_id": "finding-booking-platform",
+      "subject_id": "domain-booking",
+      "kind": "booking_platform",
+      "value": "Tidebook",
+      "confidence": "high",
+      "method": "html_branding",
+      "observed_at": "2026-11-30T16:00:00Z",
+      "evidence": [
+        {
+          "evidence_id": "evidence-booking-platform",
+          "domain_id": "domain-booking",
+          "url": "https://reserve.tidebook.example/",
+          "signal": "The booking landing page contains Tidebook branding.",
+          "redacted": false
+        }
+      ]
+    }
+  ]
+}

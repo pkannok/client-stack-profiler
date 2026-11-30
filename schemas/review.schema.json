@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://martech-stack-profiler.invalid/schemas/0.1.0/review.schema.json",
+  "title": "Analyst review",
+  "description": "Records task outcomes and sign-off on the accuracy of the documentation, including disclosed issues and verification limits.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "client_id",
+    "run_id",
+    "inventory_digest",
+    "evidence_digest",
+    "tasks",
+    "annotations",
+    "approval"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "client.schema.json#/$defs/schemaVersion"
+    },
+    "client_id": {
+      "$ref": "client.schema.json#/$defs/slug"
+    },
+    "run_id": {
+      "$ref": "client.schema.json#/$defs/slug"
+    },
+    "inventory_digest": {
+      "$ref": "#/$defs/digest"
+    },
+    "evidence_digest": {
+      "$ref": "#/$defs/digest"
+    },
+    "client_digest": {
+      "$ref": "#/$defs/digest"
+    },
+    "normalizer_version": {
+      "$ref": "client.schema.json#/$defs/text"
+    },
+    "annotation_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["durable_ids", "durable_digest", "override_ids"],
+      "properties": {
+        "durable_ids": { "$ref": "#/$defs/annotationIds" },
+        "durable_digest": { "$ref": "#/$defs/digest" },
+        "override_ids": { "$ref": "#/$defs/annotationIds" }
+      }
+    },
+    "tasks": {
+      "$ref": "#/$defs/tasks"
+    },
+    "annotations": {
+      "description": "The annotations included in this review, copied from the client's annotations file.",
+      "$ref": "#/$defs/includedAnnotations"
+    },
+    "approval": {
+      "$ref": "#/$defs/approval"
+    }
+  },
+  "if": {
+    "properties": {
+      "approval": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "tasks": {
+        "$ref": "#/$defs/dispositionedTasks"
+      }
+    }
+  },
+  "$defs": {
+    "annotationIds": {
+      "type": "array",
+      "items": { "$ref": "annotations.schema.json#/$defs/annotationId" },
+      "uniqueItems": true
+    },
+    "tasks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/task" },
+      "uniqueItems": true
+    },
+    "dispositionedTasks": {
+      "$ref": "#/$defs/tasks",
+      "items": {
+        "properties": {
+          "status": { "not": { "const": "pending" } }
+        }
+      }
+    },
+    "includedAnnotations": {
+      "type": "array",
+      "items": { "$ref": "annotations.schema.json#/$defs/annotation" },
+      "uniqueItems": true
+    },
+    "approvedSignoff": {
+      "type": "object",
+      "required": ["status", "reviewer", "approved_at"],
+      "properties": {
+        "status": { "const": "approved" },
+        "reviewer": { "$ref": "client.schema.json#/$defs/text" },
+        "approved_at": { "$ref": "client.schema.json#/$defs/timestamp" }
+      }
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "subject_ids",
+        "rule_id",
+        "reason",
+        "instructions",
+        "status",
+        "reviewer",
+        "reviewed_at",
+        "notes"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?:task)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+        },
+        "subject_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "client.schema.json#/$defs/slug"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*(?![\\s\\S])"
+        },
+        "reason": {
+          "$ref": "client.schema.json#/$defs/text"
+        },
+        "instructions": {
+          "type": "array",
+          "items": {
+            "$ref": "client.schema.json#/$defs/text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "status": {
+          "description": "Disposition of this specific verification task.",
+          "enum": [
+            "pending",
+            "confirmed",
+            "issue_found",
+            "not_applicable",
+            "unable_to_verify"
+          ]
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "$ref": "client.schema.json#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "$ref": "client.schema.json#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "$ref": "client.schema.json#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pending"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reviewer": {
+                "type": "null"
+              },
+              "reviewed_at": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reviewer": {
+                "$ref": "client.schema.json#/$defs/text"
+              },
+              "reviewed_at": {
+                "$ref": "client.schema.json#/$defs/timestamp"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "issue_found",
+                  "unable_to_verify"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "notes": {
+                "$ref": "client.schema.json#/$defs/text"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "approval": {
+      "description": "Sign-off on the profile as a document. It does not certify implementation correctness or compliance.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reviewer",
+        "approved_at",
+        "inventory_digest",
+        "review_digest"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "approved"
+          ]
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "$ref": "client.schema.json#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approved_at": {
+          "anyOf": [
+            {
+              "$ref": "client.schema.json#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inventory_digest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_digest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/approvedSignoff",
+        "properties": {
+          "inventory_digest": {
+            "$ref": "#/$defs/digest"
+          },
+          "review_digest": {
+            "$ref": "#/$defs/digest"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reviewer": {
+            "type": "null"
+          },
+          "approved_at": {
+            "type": "null"
+          },
+          "inventory_digest": {
+            "type": "null"
+          },
+          "review_digest": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  }
+}

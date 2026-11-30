@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://martech-stack-profiler.invalid/schemas/0.1.0/run-provenance.schema.json",
+  "title": "Run provenance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "client_id", "run_id", "normalizer_version", "source_digests"],
+  "properties": {
+    "schema_version": { "$ref": "client.schema.json#/$defs/schemaVersion" },
+    "client_id": { "$ref": "client.schema.json#/$defs/slug" },
+    "run_id": { "$ref": "client.schema.json#/$defs/slug" },
+    "normalizer_version": { "$ref": "client.schema.json#/$defs/text" },
+    "source_digests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["client", "evidence", "inventory"],
+      "properties": {
+        "client": { "$ref": "review.schema.json#/$defs/digest" },
+        "evidence": { "$ref": "review.schema.json#/$defs/digest" },
+        "inventory": { "$ref": "review.schema.json#/$defs/digest" }
+      }
+    }
+  }
+}

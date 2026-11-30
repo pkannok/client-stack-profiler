@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://martech-stack-profiler.invalid/schemas/0.1.0/annotations.schema.json",
+  "title": "Client annotations",
+  "description": "Editable client notes that persist across scans and attach to stable entity IDs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "client_id", "annotations"],
+  "properties": {
+    "schema_version": { "$ref": "client.schema.json#/$defs/schemaVersion" },
+    "client_id": { "$ref": "client.schema.json#/$defs/slug" },
+    "annotations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/annotation" },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "annotationId": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^annotation-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "annotation_id", "subject_id", "annotation_type", "text", "author", "updated_at"
+      ],
+      "properties": {
+        "annotation_id": {
+          "$ref": "#/$defs/annotationId"
+        },
+        "subject_id": {
+          "description": "Stable entity ID within this client, independent of run ID.",
+          "$ref": "client.schema.json#/$defs/slug"
+        },
+        "annotation_type": {
+          "enum": [
+            "access_limitation", "ownership", "implementation_note",
+            "known_issue", "planned_migration", "other"
+          ]
+        },
+        "text": { "$ref": "client.schema.json#/$defs/text" },
+        "author": { "$ref": "client.schema.json#/$defs/text" },
+        "updated_at": { "$ref": "client.schema.json#/$defs/timestamp" }
+      }
+    }
+  }
+}

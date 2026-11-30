@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://martech-stack-profiler.invalid/schemas/0.1.0/client.schema.json",
+  "title": "Client configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "client_id",
+    "name",
+    "parent_client_id",
+    "business_id",
+    "domains"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "#/$defs/schemaVersion"
+    },
+    "client_id": {
+      "$ref": "#/$defs/slug"
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "parent_client_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/slug"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "business_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/slug"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/domain"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "slug": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt](?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]+)?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])(?![\\s\\S])"
+    },
+    "hostname": {
+      "type": "string",
+      "maxLength": 253,
+      "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?![\\s\\S])"
+    },
+    "httpUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://(?:[a-zA-Z0-9.-]+|\\[[a-fA-F0-9:.]+\\])(?::[0-9]{1,5})?(?:[/?#](?:[a-zA-Z0-9._~:/?#\\[\\]@!$&'()*+,;=-]|%[a-fA-F0-9]{2})*)?(?![\\s\\S])"
+    },
+    "domainId": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^(?:domain)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "technologyId": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^(?:tech)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "findingId": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^(?:finding)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "evidenceId": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^(?:evidence)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain_id",
+        "hostname",
+        "role",
+        "representative_urls",
+        "ownership",
+        "scan_enabled"
+      ],
+      "properties": {
+        "domain_id": {
+          "$ref": "#/$defs/domainId"
+        },
+        "hostname": {
+          "$ref": "#/$defs/hostname"
+        },
+        "role": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*(?![\\s\\S])"
+        },
+        "representative_urls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/httpUrl"
+          },
+          "uniqueItems": true
+        },
+        "ownership": {
+          "enum": [
+            "client",
+            "third_party",
+            "unknown"
+          ]
+        },
+        "scan_enabled": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

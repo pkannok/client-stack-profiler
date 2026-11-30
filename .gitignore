@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+/clients/
+/demo/
+.env
+.env.*
+!.env.example

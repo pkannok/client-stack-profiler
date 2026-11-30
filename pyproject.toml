@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "martech-profile"
+version = "0.1.0"
+description = "Local, evidence-backed Martech client profiles"
+requires-python = ">=3.10"
+dependencies = ["jsonschema>=4.22,<5", "PyYAML>=6,<7"]
+
+[project.scripts]
+martech-profile = "martech_profile.cli:main"
+
+[tool.setuptools]
+packages = ["martech_profile", "martech_profile.contracts"]
+
+[tool.setuptools.package-dir]
+"martech_profile.contracts" = "schemas"
+
+[tool.setuptools.package-data]
+martech_profile = ["profile.md.tmpl"]
+"martech_profile.contracts" = ["*.schema.json"]

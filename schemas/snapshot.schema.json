@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://martech-stack-profiler.invalid/schemas/0.1.0/snapshot.schema.json",
+  "title": "Approved historical snapshot",
+  "description": "An approved documentation record that preserves the reported findings, individual review outcomes, and limitations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "client_id",
+    "run_id",
+    "created_at",
+    "inventory",
+    "review",
+    "source_digests"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "client.schema.json#/$defs/schemaVersion"
+    },
+    "snapshot_id": {
+      "$ref": "client.schema.json#/$defs/slug"
+    },
+    "client_id": {
+      "$ref": "client.schema.json#/$defs/slug"
+    },
+    "run_id": {
+      "$ref": "client.schema.json#/$defs/slug"
+    },
+    "created_at": {
+      "description": "When the snapshot artifact was created.",
+      "$ref": "client.schema.json#/$defs/timestamp"
+    },
+    "inventory": {
+      "$ref": "inventory.schema.json#/$defs/inventoryContents",
+      "unevaluatedProperties": false
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tasks", "annotations", "approval"],
+      "properties": {
+        "tasks": {
+          "$ref": "review.schema.json#/$defs/dispositionedTasks"
+        },
+        "annotations": {
+          "$ref": "review.schema.json#/$defs/includedAnnotations"
+        },
+        "approval": {
+          "$ref": "review.schema.json#/$defs/approvedSignoff",
+          "unevaluatedProperties": false
+        }
+      }
+    },
+    "source_digests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inventory",
+        "evidence",
+        "review"
+      ],
+      "properties": {
+        "client": {
+          "$ref": "review.schema.json#/$defs/digest"
+        },
+        "inventory": {
+          "$ref": "review.schema.json#/$defs/digest"
+        },
+        "evidence": {
+          "$ref": "review.schema.json#/$defs/digest"
+        },
+        "review": {
+          "$ref": "review.schema.json#/$defs/digest"
+        }
+      }
+    }
+  }
+}

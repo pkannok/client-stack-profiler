@@ -1,0 +1,248 @@
+{
+  "client": {
+    "schema_version": "0.1.0",
+    "client_id": "cedar-studio",
+    "name": "Cedar Studio",
+    "parent_client_id": null,
+    "business_id": null,
+    "domains": [
+      {
+        "domain_id": "domain-main",
+        "hostname": "www.cedar-studio.example",
+        "role": "marketing",
+        "representative_urls": [
+          "https://www.cedar-studio.example/"
+        ],
+        "ownership": "client",
+        "scan_enabled": true
+      },
+      {
+        "domain_id": "domain-checkout",
+        "hostname": "payments.cedar-studio.example",
+        "role": "checkout",
+        "representative_urls": [
+          "https://payments.cedar-studio.example/"
+        ],
+        "ownership": "unknown",
+        "scan_enabled": false
+      }
+    ]
+  },
+  "evidence": {
+    "schema_version": "0.1.0",
+    "client_id": "cedar-studio",
+    "run_id": "run-2026-11-30",
+    "scanner_version": "synthetic-1.0.0",
+    "adapter_version": "0.1.0",
+    "started_at": null,
+    "completed_at": "2026-11-30T16:05:00Z",
+    "coverage": [
+      {
+        "domain_id": "domain-main",
+        "status": "scanned",
+        "scanned_urls": [
+          "https://www.cedar-studio.example/"
+        ]
+      },
+      {
+        "domain_id": "domain-checkout",
+        "status": "not_scanned",
+        "scanned_urls": [],
+        "notes": "Checkout requires authorized access that was unavailable."
+      }
+    ],
+    "observations": [
+      {
+        "finding_id": "finding-cmp",
+        "subject_id": "domain-main",
+        "kind": "consent_platform",
+        "value": "Example Consent",
+        "confidence": "low",
+        "method": "html_script",
+        "observed_at": "2026-11-30T16:00:00Z",
+        "evidence": [
+          {
+            "evidence_id": "evidence-cmp",
+            "domain_id": "domain-main",
+            "url": "https://www.cedar-studio.example/",
+            "signal": "A legacy stylesheet contains the vendor name; no active CMP was observed.",
+            "redacted": false
+          }
+        ]
+      },
+      {
+        "finding_id": "finding-consent-mode",
+        "subject_id": "domain-main",
+        "kind": "consent_mode",
+        "value": null,
+        "confidence": "unknown",
+        "method": "runtime_inspection",
+        "observed_at": null,
+        "evidence": []
+      }
+    ]
+  },
+  "inventory": {
+    "schema_version": "0.1.0",
+    "client_id": "cedar-studio",
+    "run_id": "run-2026-11-30",
+    "domains": [
+      {
+        "domain_id": "domain-main",
+        "hostname": "www.cedar-studio.example",
+        "role": "marketing",
+        "representative_urls": [
+          "https://www.cedar-studio.example/"
+        ],
+        "ownership": "client",
+        "scan_enabled": true
+      },
+      {
+        "domain_id": "domain-checkout",
+        "hostname": "payments.cedar-studio.example",
+        "role": "checkout",
+        "representative_urls": [
+          "https://payments.cedar-studio.example/"
+        ],
+        "ownership": "unknown",
+        "scan_enabled": false
+      }
+    ],
+    "technologies": [
+      {
+        "technology_id": "tech-possible-cmp",
+        "name": "Example Consent",
+        "category": "consent",
+        "domain_ids": [
+          "domain-main"
+        ],
+        "identifiers": [],
+        "finding_ids": [
+          "finding-cmp"
+        ]
+      }
+    ],
+    "relationships": [],
+    "findings": [
+      {
+        "finding_id": "finding-cmp",
+        "subject_id": "domain-main",
+        "kind": "consent_platform",
+        "value": "Example Consent",
+        "confidence": "low",
+        "method": "html_script",
+        "observed_at": "2026-11-30T16:00:00Z",
+        "evidence": [
+          "evidence-cmp"
+        ]
+      },
+      {
+        "finding_id": "finding-consent-mode",
+        "subject_id": "domain-main",
+        "kind": "consent_mode",
+        "value": null,
+        "confidence": "unknown",
+        "method": "runtime_inspection",
+        "observed_at": null,
+        "evidence": []
+      }
+    ],
+    "coverage": [
+      {
+        "domain_id": "domain-main",
+        "status": "scanned",
+        "scanned_urls": [
+          "https://www.cedar-studio.example/"
+        ]
+      },
+      {
+        "domain_id": "domain-checkout",
+        "status": "not_scanned",
+        "scanned_urls": [],
+        "notes": "Checkout requires authorized access that was unavailable."
+      }
+    ]
+  },
+  "review": {
+    "schema_version": "0.1.0",
+    "client_id": "cedar-studio",
+    "run_id": "run-2026-11-30",
+    "inventory_digest": "sha256:9a90f58224aeb1846417c4e5dcb97ed38cdec20b6c561425af8b4f2bc48aba9d",
+    "evidence_digest": "sha256:221fae1dd066a715603679e13871698dacd2106bf979b5cd324a9003121a8abd",
+    "tasks": [
+      {
+        "task_id": "task-verify-cmp",
+        "subject_ids": [
+          "tech-possible-cmp",
+          "finding-cmp"
+        ],
+        "rule_id": "confidence_review",
+        "reason": "A legacy stylesheet suggests a CMP.",
+        "instructions": [
+          "Verify whether the candidate CMP is deployed."
+        ],
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": null
+      },
+      {
+        "task_id": "task-verify-consent",
+        "subject_ids": [
+          "domain-main",
+          "finding-consent-mode"
+        ],
+        "rule_id": "consent_management",
+        "reason": "Consent Mode behavior could not be established.",
+        "instructions": [
+          "Check consent defaults and updates before and after interaction.",
+          "Check regional behavior and tag blocking."
+        ],
+        "status": "unable_to_verify",
+        "reviewer": "Casey Rivera",
+        "reviewed_at": "2026-11-30T17:00:00Z",
+        "notes": "No consent events were visible during the available scan."
+      },
+      {
+        "task_id": "task-checkout-coverage",
+        "subject_ids": [
+          "domain-checkout"
+        ],
+        "rule_id": "incomplete_coverage",
+        "reason": "The checkout host was omitted from the scan.",
+        "instructions": [
+          "Obtain authorized access and check the checkout journey."
+        ],
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": null
+      }
+    ],
+    "annotations": [
+      {
+        "annotation_id": "annotation-checkout-access",
+        "subject_id": "domain-checkout",
+        "annotation_type": "access_limitation",
+        "text": "The analyst does not have access to the checkout environment.",
+        "author": "Casey Rivera",
+        "updated_at": "2026-11-30T17:00:00Z"
+      },
+      {
+        "annotation_id": "annotation-consent-access",
+        "subject_id": "task-verify-consent",
+        "annotation_type": "access_limitation",
+        "text": "The client has yet to grant access to the GTM workspace.",
+        "author": "Casey Rivera",
+        "updated_at": "2026-11-30T17:00:00Z"
+      }
+    ],
+    "approval": {
+      "status": "pending",
+      "reviewer": null,
+      "approved_at": null,
+      "inventory_digest": null,
+      "review_digest": null
+    }
+  }
+}

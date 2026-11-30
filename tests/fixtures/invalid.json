@@ -1,0 +1,330 @@
+{
+  "client": {
+    "schema_version": "0.1.0",
+    "client_id": "alpine-goods",
+    "name": "Alpine Goods",
+    "parent_client_id": null,
+    "business_id": null,
+    "domains": [
+      {
+        "domain_id": "domain-store",
+        "hostname": "https://SHOP.alpine-goods.example/",
+        "role": "ecommerce",
+        "representative_urls": [
+          "https://shop.alpine-goods.example/"
+        ],
+        "ownership": "client",
+        "scan_enabled": true
+      }
+    ]
+  },
+  "evidence": {
+    "schema_version": "0.1.0",
+    "client_id": "alpine-goods",
+    "run_id": "run-2026-11-30",
+    "scanner_version": "synthetic-1.0.0",
+    "adapter_version": "0.1.0",
+    "started_at": "2026-11-30T16:00:00Z",
+    "completed_at": "2026-11-30T16:05:00Z",
+    "coverage": [
+      {
+        "domain_id": "domain-store",
+        "status": "scanned",
+        "scanned_urls": [
+          "https://shop.alpine-goods.example/"
+        ]
+      }
+    ],
+    "observations": [
+      {
+        "finding_id": "finding-gtm",
+        "subject_id": "domain-store",
+        "kind": "container_id",
+        "value": "GTM-EXAMP1",
+        "confidence": "certain",
+        "method": "network_request",
+        "observed_at": "2026-11-30T16:00:00Z",
+        "evidence": [
+          {
+            "evidence_id": "evidence-gtm",
+            "domain_id": "domain-store",
+            "url": "https://shop.alpine-goods.example/",
+            "signal": "The page requests gtm.js for GTM-EXAMP1.",
+            "redacted": false
+          }
+        ]
+      }
+    ]
+  },
+  "inventory": {
+    "schema_version": "0.1.0",
+    "client_id": "alpine-goods",
+    "run_id": "run-2026-11-30",
+    "domains": [
+      {
+        "domain_id": "domain-store",
+        "hostname": "shop.alpine-goods.example",
+        "role": "ecommerce",
+        "representative_urls": [
+          "https://shop.alpine-goods.example/"
+        ],
+        "ownership": "client",
+        "scan_enabled": true
+      }
+    ],
+    "technologies": [
+      {
+        "technology_id": "tech-shopify",
+        "name": "Shopify",
+        "category": "ecommerce",
+        "domain_ids": [
+          "domain store"
+        ],
+        "identifiers": [],
+        "finding_ids": [
+          "finding-shopify"
+        ]
+      }
+    ],
+    "relationships": [],
+    "findings": [
+      {
+        "finding_id": "finding-shopify",
+        "subject_id": "domain-store",
+        "kind": "ecommerce_platform",
+        "value": "Shopify",
+        "confidence": "high",
+        "method": "html_script",
+        "observed_at": "2026-11-30T16:00:00Z",
+        "evidence": [
+          "evidence-shopify"
+        ]
+      },
+      {
+        "finding_id": "finding-gtm",
+        "subject_id": "domain-store",
+        "kind": "container_id",
+        "value": "GTM-EXAMP1",
+        "confidence": "high",
+        "method": "network_request",
+        "observed_at": "2026-11-30T16:00:00Z",
+        "evidence": [
+          "evidence-gtm"
+        ]
+      },
+      {
+        "finding_id": "finding-ga4",
+        "subject_id": "domain-store",
+        "kind": "measurement_id",
+        "value": "G-EXAMPL123",
+        "confidence": "high",
+        "method": "network_request",
+        "observed_at": "2026-11-30T16:00:00Z",
+        "evidence": [
+          "evidence-ga4"
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "domain_id": "domain-store",
+        "status": "scanned",
+        "scanned_urls": [
+          "https://shop.alpine-goods.example/"
+        ]
+      }
+    ]
+  },
+  "review": {
+    "schema_version": "0.1.0",
+    "client_id": "cedar-studio",
+    "run_id": "run-2026-11-30",
+    "inventory_digest": "sha256:bbc288706d4afff62f853a307285ad3390a85f429d8e126db3986a46c02d2003",
+    "evidence_digest": "sha256:0d28a85c80bc869a93d13c33f9c67d0e6fb0a39eec1115aabc473a79ddf7f4a5",
+    "tasks": [
+      {
+        "task_id": "task-verify-cmp",
+        "subject_ids": [
+          "tech-possible-cmp",
+          "finding-cmp"
+        ],
+        "rule_id": "confidence_review",
+        "reason": "A legacy stylesheet suggests a CMP.",
+        "instructions": [
+          "Verify whether the candidate CMP is deployed."
+        ],
+        "status": "in_progress",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": null
+      }
+    ],
+    "annotations": [
+      {
+        "annotation_id": "annotation-checkout-access",
+        "subject_id": "domain-checkout",
+        "annotation_type": "access_limitation",
+        "text": "The analyst does not have access to the checkout environment.",
+        "author": "Casey Rivera",
+        "updated_at": "2026-11-30T17:00:00Z"
+      },
+      {
+        "annotation_id": "annotation-consent-access",
+        "subject_id": "task-verify-consent",
+        "annotation_type": "access_limitation",
+        "text": "The client has yet to grant access to the GTM workspace.",
+        "author": "Casey Rivera",
+        "updated_at": "2026-11-30T17:00:00Z"
+      }
+    ],
+    "approval": {
+      "status": "pending",
+      "reviewer": null,
+      "approved_at": null,
+      "inventory_digest": null,
+      "review_digest": null
+    }
+  },
+  "snapshot": {
+    "schema_version": "0.1.0",
+    "client_id": "alpine-goods",
+    "run_id": "run-2026-11-30",
+    "snapshot_id": "alpine-goods-20261130",
+    "created_at": "2026-11-30T17:06:00Z",
+    "inventory": {
+      "domains": [
+        {
+          "domain_id": "domain-store",
+          "hostname": "shop.alpine-goods.example",
+          "role": "ecommerce",
+          "representative_urls": [
+            "https://shop.alpine-goods.example/"
+          ],
+          "ownership": "client",
+          "scan_enabled": true
+        }
+      ],
+      "technologies": [
+        {
+          "technology_id": "tech-shopify",
+          "name": "Shopify",
+          "category": "ecommerce",
+          "domain_ids": [
+            "domain-store"
+          ],
+          "identifiers": [],
+          "finding_ids": [
+            "finding-shopify"
+          ]
+        },
+        {
+          "technology_id": "tech-gtm",
+          "name": "Google Tag Manager",
+          "category": "tag_manager",
+          "domain_ids": [
+            "domain-store"
+          ],
+          "identifiers": [
+            {
+              "identifier_id": "identifier-gtm",
+              "kind": "container_id",
+              "value": "GTM-EXAMP1"
+            }
+          ],
+          "finding_ids": [
+            "finding-gtm"
+          ]
+        },
+        {
+          "technology_id": "tech-ga4",
+          "name": "Google Analytics 4",
+          "category": "analytics",
+          "domain_ids": [
+            "domain-store"
+          ],
+          "identifiers": [
+            {
+              "identifier_id": "identifier-ga4",
+              "kind": "measurement_id",
+              "value": "G-EXAMPL123"
+            }
+          ],
+          "finding_ids": [
+            "finding-ga4"
+          ]
+        }
+      ],
+      "relationships": [],
+      "findings": [
+        {
+          "finding_id": "finding-shopify",
+          "subject_id": "domain-store",
+          "kind": "ecommerce_platform",
+          "value": "Shopify",
+          "confidence": "high",
+          "method": "html_script",
+          "observed_at": "2026-11-30T16:00:00Z",
+          "evidence": [
+            "evidence-shopify"
+          ]
+        },
+        {
+          "finding_id": "finding-gtm",
+          "subject_id": "domain-store",
+          "kind": "container_id",
+          "value": "GTM-EXAMP1",
+          "confidence": "high",
+          "method": "network_request",
+          "observed_at": "2026-11-30T16:00:00Z",
+          "evidence": [
+            "evidence-gtm"
+          ]
+        },
+        {
+          "finding_id": "finding-ga4",
+          "subject_id": "domain-store",
+          "kind": "measurement_id",
+          "value": "G-EXAMPL123",
+          "confidence": "high",
+          "method": "network_request",
+          "observed_at": "2026-11-30T16:00:00Z",
+          "evidence": [
+            "evidence-ga4"
+          ]
+        }
+      ],
+      "coverage": [
+        {
+          "domain_id": "domain-store",
+          "status": "scanned",
+          "scanned_urls": [
+            "https://shop.alpine-goods.example/"
+          ]
+        }
+      ]
+    },
+    "review": {
+      "tasks": [],
+      "annotations": [
+        {
+          "annotation_id": "annotation-gtm-owner",
+          "subject_id": "identifier-gtm",
+          "annotation_type": "ownership",
+          "text": "The internal marketing operations team manages the container.",
+          "author": "Casey Rivera",
+          "updated_at": "2026-11-30T17:00:00Z"
+        }
+      ],
+      "approval": {
+        "status": "pending",
+        "reviewer": null,
+        "approved_at": null
+      }
+    },
+    "source_digests": {
+      "inventory": "sha256:0c2fddfe672144ec88ef302412141fc2a29cce6a3fce36ed53ff4250f8eeb839",
+      "evidence": "sha256:11dc6dcf380867db70d16d6520e075e3d90858bf547751796b5bbc84f9c696bd",
+      "review": "sha256:dffab3fafddb740399aff376fb82f96151afd8bdbf1dae9cb3119870edffd7ea"
+    }
+  }
+}

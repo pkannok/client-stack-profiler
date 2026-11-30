@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://martech-stack-profiler.invalid/schemas/0.1.0/inventory.schema.json",
+  "title": "Normalized client inventory",
+  "type": "object",
+  "$ref": "#/$defs/inventoryContents",
+  "unevaluatedProperties": false,
+  "required": [
+    "schema_version",
+    "client_id",
+    "run_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "client.schema.json#/$defs/schemaVersion"
+    },
+    "client_id": {
+      "$ref": "client.schema.json#/$defs/slug"
+    },
+    "run_id": {
+      "$ref": "client.schema.json#/$defs/slug"
+    }
+  },
+  "$defs": {
+    "inventoryContents": {
+      "type": "object",
+      "required": ["domains", "technologies", "relationships", "findings", "coverage"],
+      "properties": {
+        "domains": {
+          "type": "array",
+          "items": { "$ref": "client.schema.json#/$defs/domain" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "technologies": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/technology" },
+          "uniqueItems": true
+        },
+        "relationships": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/relationship" },
+          "uniqueItems": true
+        },
+        "findings": {
+          "type": "array",
+          "items": { "$ref": "evidence.schema.json#/$defs/finding" },
+          "uniqueItems": true
+        },
+        "coverage": {
+          "$ref": "evidence.schema.json#/$defs/coverage"
+        }
+      }
+    },
+    "identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identifier_id",
+        "kind",
+        "value"
+      ],
+      "properties": {
+        "identifier_id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?:identifier)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+        },
+        "kind": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*(?![\\s\\S])"
+        },
+        "value": {
+          "$ref": "client.schema.json#/$defs/text"
+        }
+      }
+    },
+    "technology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "technology_id",
+        "name",
+        "category",
+        "domain_ids",
+        "identifiers",
+        "finding_ids"
+      ],
+      "properties": {
+        "technology_id": {
+          "$ref": "client.schema.json#/$defs/technologyId"
+        },
+        "name": {
+          "$ref": "client.schema.json#/$defs/text"
+        },
+        "category": {
+          "enum": [
+            "tag_manager",
+            "analytics",
+            "cms",
+            "ecommerce",
+            "booking",
+            "consent",
+            "marketing",
+            "other"
+          ]
+        },
+        "domain_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "client.schema.json#/$defs/domainId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "identifiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true
+        },
+        "finding_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "client.schema.json#/$defs/findingId"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relationship_id",
+        "source_id",
+        "target_id",
+        "relationship_type",
+        "confidence",
+        "basis",
+        "finding_ids"
+      ],
+      "properties": {
+        "relationship_id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?:relationship)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+        },
+        "source_id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?:domain|tech)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+        },
+        "target_id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?:domain|tech)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+        },
+        "relationship_type": {
+          "enum": [
+            "navigates_to",
+            "redirects_to",
+            "integrates_with",
+            "shares_measurement",
+            "shares_consent_platform",
+            "managed_by"
+          ]
+        },
+        "confidence": {
+          "$ref": "evidence.schema.json#/$defs/confidence"
+        },
+        "basis": {
+          "enum": [
+            "observed",
+            "inferred",
+            "verified"
+          ]
+        },
+        "finding_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "client.schema.json#/$defs/findingId"
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}
